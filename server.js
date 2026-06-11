@@ -55,7 +55,7 @@ const authenticate = async (req, res, next) => {
     catch (error) {
         res.json({ message: "Unauthorized" })
     }
-}//hallo aohwhq git remote add origin https://github.com/SishirKundanReddyFullstackBackend1.git
+}//hallo aohwhq git remote add origin https://github.com/SishirKundanReddyFullstackBackend1.git idk mante
 
 app.post("/users/register", async (req, res) => {
     console.log(req.body)
