@@ -65,7 +65,7 @@ app.post("/users/register", async (req, res) => {
     res.json(user)
 })
 app.post("/users/login", async (req, res) => {
-    const { email, password } = req.body
+    const { email, password } = req.body//idk
     const user = await userModel.findOne({ email })
     if (user) {
         const chkPassword = await bcrypt.compare(password, user.password)
