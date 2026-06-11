@@ -1,0 +1,17 @@
+//get method
+//http://localhost:8081/useres
+//post method
+//http://localhost:8081/useres/login
+//http://localhost:8081/useres/register
+
+dbname>mytestdb1
+
+model
+name,email,password,role
+
+password must be encrypted(forget it)
+
+//http://localhost:8081/useres should be accessible by admin only 
+
+
+
