@@ -49,7 +49,7 @@ const authenticate = async (req, res, next) => {
         const authHeader = req.headers.authorization
         const token = authHeader.split(" ")[1]
         const user = await jwt.verify(token, SECRET)
-        req.user = user
+        req.user = user//user
         next()
     }
     catch (error) {
