@@ -25,8 +25,6 @@
 // seedadmin()
 // const express = require("express");
 // app.listen(8081, () => console.log("Server Started"))
-
-
 import express from "express"
 import mongoose from "mongoose"
 import jwt from "jsonwebtoken"
@@ -49,13 +47,24 @@ const authenticate = async (req, res, next) => {
         const authHeader = req.headers.authorization
         const token = authHeader.split(" ")[1]
         const user = await jwt.verify(token, SECRET)
-        req.user = user//user
+        req.user = user
         next()
     }
     catch (error) {
         res.json({ message: "Unauthorized" })
     }
-}//hallo aohwhq git remote add origin https://github.com/SishirKundanReddyFullstackBackend1.git idk mante
+}
+
+const authorize = (...roles) => {
+    return (req, res, next) => {
+        if (roles.includes(req.user.role)) {
+            next()
+        }
+        else {
+            res.json({ message: "Access Denied" })
+        }
+    }
+}
 
 app.post("/users/register", async (req, res) => {
     console.log(req.body)
@@ -65,7 +74,7 @@ app.post("/users/register", async (req, res) => {
     res.json(user)
 })
 app.post("/users/login", async (req, res) => {
-    const { email, password } = req.body//idk
+    const { email, password } = req.body
     const user = await userModel.findOne({ email })
     if (user) {
         const chkPassword = await bcrypt.compare(password, user.password)
@@ -82,7 +91,7 @@ app.post("/users/login", async (req, res) => {
         res.json({ message: "User not found" })
     }
 })
-app.get("/users", authenticate, async (req, res) => {
+app.get("/users", authenticate, authorize("admin"), async (req, res) => {
     const users = await userModel.find()
     res.json(users)
 })
